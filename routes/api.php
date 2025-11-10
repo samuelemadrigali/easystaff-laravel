@@ -5,7 +5,7 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DestinationController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('/companies')->group(function () {
+Route::middleware('auth:sanctum')->prefix('/companies')->group(function () {
     Route::get('/', [CompanyController::class, 'index']);
     Route::get('/{company}', [CompanyController::class, 'show']);
     Route::post('/', [CompanyController::class, 'store']);
@@ -14,5 +14,9 @@ Route::prefix('/companies')->group(function () {
     Route::delete('/{company}', [CompanyController::class, 'destroy']);
 });
 
-Route::apiResource('boats', BoatController::class);
-Route::apiResource('destinations', DestinationController::class);
+Route::apiResource('boats', BoatController::class)->middleware('auth:sanctum');
+Route::apiResource('destinations', DestinationController::class)->middleware('auth:sanctum');
+
+Route::get('/loggedin', function () {
+    return response()->json(['message' => 'User is logged in'], 200);
+})->name('loggedin')->middleware('auth:sanctum');
