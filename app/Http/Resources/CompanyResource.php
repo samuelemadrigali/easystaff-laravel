@@ -17,7 +17,7 @@ class CompanyResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'logo' => $this->logo,
+            'logo' => new MediaResource($this->logo),
             'code' => $this->code,
             'priority' => $this->priority,
             'isVisible' => $this->is_visible,

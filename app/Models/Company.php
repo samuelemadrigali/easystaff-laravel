@@ -24,6 +24,6 @@ class Company extends Model
 
     public function logo(): MorphOne
     {
-        return $this->morphOne(Media::class, 'mediable');
+        return $this->morphOne(Media::class, 'mediable')->where('collection_name', 'logo');
     }
 }

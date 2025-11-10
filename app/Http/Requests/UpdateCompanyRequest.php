@@ -17,7 +17,7 @@ class UpdateCompanyRequest extends FormRequest
 
         return [
             'name' => 'required|string|max:255',
-            'logo' => 'nullable|string|max:255',
+            'logo' => 'nullable|image|max:2048',
             'code' => 'required|string|size:3|unique:companies,code,'.$companyId,
             'priority' => 'required|integer',
             'isVisible' => 'sometimes|boolean',

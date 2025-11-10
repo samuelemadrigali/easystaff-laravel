@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('media', function (Blueprint $table) {
             $table->id();
             $table->morphs('mediable');
+            $table->string('collection_name');
             $table->string('disk')->default('public');
             $table->string('path');
             $table->string('original_filename');
